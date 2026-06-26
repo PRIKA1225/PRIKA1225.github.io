@@ -1,0 +1,853 @@
+/*========================================================================
+    Goddess of Victory: NIKKE - Tactical HUD UI Terminal Stylesheet
+========================================================================*/
+
+/* Global 戰術終端通用設定 */
+*{
+	-webkit-box-sizing: border-box; 
+	-moz-box-sizing: border-box;    
+	box-sizing: border-box;
+	position: relative;
+}
+
+html, body{
+	font-family: "ZCOOL QingKe HuangYou", "Orbitron", "Microsoft JhengHei", sans-serif;
+	font-weight: 400;
+	font-style: normal;
+	background-color: rgba(0, 0, 0, 0.6);/* 強制全域深底 */
+	color: #e5e7eb;
+	overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6{
+	padding: 0;
+	margin: 0;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+}
+
+ul{
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+a{
+	text-decoration: none;
+	color: #94a3b8;
+	outline: none;
+	transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/*------------------------------------*\
+    Animations 戰術核心動畫群
+\*------------------------------------*/
+
+/* 朝聖者神聖科技感閃爍動畫 */
+@keyframes pilgrim-pulse {
+	0% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.15), inset 0 0 5px rgba(212, 175, 55, 0.05); }
+	50% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(212, 175, 55, 0.1); }
+	100% { box-shadow: 0 0 5px rgba(212, 175, 55, 0.15), inset 0 0 5px rgba(212, 175, 55, 0.05); }
+}
+
+/* 戰術終端高頻掃描線動畫 */
+@keyframes cyber-scan {
+	0% { background-position: 0 0; }
+	100% { background-position: 0 100%; }
+}
+
+/* 按鈕流光流動效果 */
+@keyframes btn-glow {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
+}
+
+
+/*------------------------------------*\
+    Layout 陣列佈局
+\*------------------------------------*/
+.container{
+	max-width: 1200px;
+	height: 100%;
+	margin: 0 auto;
+	padding-left: 16px;
+	padding-right: 16px;
+}
+
+.row{
+	margin-left: -16px;
+	margin-right: -16px;
+}
+.row:after{
+	content: '';
+	display: block;
+	clear: both;
+}
+
+.col-lg-6, .col-lg-4, .col-lg-3,
+.col-md-6, .col-md-12,
+.col-sm-12{
+	float: left;
+	padding-left: 16px;
+	padding-right: 16px;
+}
+
+.col-lg-6{ width: 50%; }
+.col-lg-4{ width: 33.3333333%; }
+.col-lg-3{ width: 25%; }
+
+@media (max-width: 768px){
+	.col-md-6{ width: 50%; }
+	.col-md-12{ width: 100%; }
+}
+@media (max-width: 576px){
+	.col-sm-12{ width: 100%; }
+}
+
+
+/*------------------------------------*\
+    Components 戰術元件
+\*------------------------------------*/
+
+/* NIKKE 戰術風格按鈕 */
+.btn{
+	display: inline-block;
+	font-size: 14px;
+	font-weight: bold;
+	line-height: 24px;
+	padding: 8px 26px;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	cursor: pointer;
+	clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+	transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 主要按鈕：朝聖者金光暉映 */
+.btn-primary{
+	background: linear-gradient(135deg, #e5c158 0%, #aa8416 50%, #d4af37 100%);
+	background-size: 200% 200%;
+	color: #000000 !important;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-primary:hover{
+	background-position: 100% 0%;
+	color: #000000 !important;
+	border: 1px solid #ffffff;
+	transform: translateY(-2px);
+	box-shadow: 0 0 25px rgba(212, 175, 55, 0.8);
+}
+
+/* 次要按鈕：方舟科技冷銀 / 暗色終端 */
+.btn-secondary{
+	background: rgba(20, 23, 31, 0.6);
+	color: #d4af37 !important;
+	border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.btn-secondary:hover{
+	background: rgba(212, 175, 55, 0.12);
+	color: #ffffff !important;
+	border: 1px solid #d4af37;
+	transform: translateY(-2px);
+	box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-lg{
+	padding: 14px 44px;
+	font-size: 16px;
+}
+
+.btn-group-center{ text-align: center; }
+.btn-group-center .btn{ margin-left: 12px; margin-right: 12px; }
+.btn-group-right{ text-align: right; }
+.btn-group-right .btn{ margin-left: 24px; }
+
+@media (max-width: 576px){
+	.btn-group-center{
+		display: flex;
+		flex-direction: column;
+		width: 240px;
+		margin: 0 auto;
+	}
+	.btn-group-center .btn{ margin-bottom: 24px; }
+	.btn-group-center .btn:last-child{ margin-bottom: 0; }
+}
+
+/* 圖片容器互動：帶有高科技掃描線濾鏡 */
+.image-container{
+	width: 100%;
+	overflow: hidden;
+	border: 1px solid rgba(212, 175, 55, 0.2);
+	box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+	background-color: #07080a;
+	transition: all 0.3s ease;
+}
+.image-container:before{
+	content: '';
+	display: block;
+	width: 100%;
+	padding-top: 75%;
+}
+.image-container .image{
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-position: center;
+	background-size: cover;
+	background-repeat: no-repeat;
+	filter: brightness(0.9) contrast(1.05);
+	transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.3s;
+}
+
+/* 懸停時放大增亮 */
+.service-item:hover .image,
+.list-item:hover .image,
+.image-container:hover .image {
+	transform: scale(1.05);
+	filter: brightness(1.1) contrast(1.1);
+}
+
+
+/*------------------------------------*\
+    Navigation 戰術導覽列
+\*------------------------------------*/
+.navbar{
+	height: 100px;
+	background: linear-gradient(to bottom, rgba(7, 8, 10, 0.95), rgba(11, 12, 16, 0.8));
+	border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 500;
+	transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.navbar.active{
+	height: 75px;
+	background-color: rgba(7, 8, 10, 0.98);
+	border-bottom: 2px solid #d4af37;
+	box-shadow: 0 4px 25px rgba(0, 0, 0, 0.9);
+}
+
+.navbar h1{
+	display: inline-block;
+	height: 100px;
+	vertical-align: top;
+}
+.navbar.active h1 { height: 75px; }
+
+.brand{
+	display: inline-block;
+	width: 120px;
+	height: 100px;
+	background-image: url('../images/common/ec0654ecb4284e98366b7596a15c5e1b.png');
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	text-indent: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.3));
+	transition: all 0.4s;
+}
+.navbar.active .brand{ width: 120px; height: 75px; }
+
+.navbar .nav{ float: right; }
+.navbar .nav-item{ float: left; }
+.navbar .nav-link{
+	display: block;
+	line-height: 24px;
+	padding: 38px 20px;
+	color: #94a3b8;
+	font-weight: bold;
+	letter-spacing: 1.5px;
+}
+.navbar.active .nav-link { padding: 25px 20px; }
+
+/* 導覽列極簡發光條 */
+.navbar .nav .nav-link:hover,
+.navbar .nav .nav-item.active .nav-link{
+	color: #d4af37;
+	text-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+}
+.navbar .nav .nav-link::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	width: 0;
+	height: 3px;
+	background-color: #d4af37;
+	transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+	transform: translateX(-50%);
+	box-shadow: 0 0 10px #d4af37;
+}
+.navbar .nav .nav-link:hover::after,
+.navbar .nav .nav-item.active .nav-link::after {
+	width: 75%;
+}
+
+@media (max-width: 768px){
+	.navbar .nav{
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: #0b0c10;
+		z-index: 500;
+		display: flex;
+		justify-content: center;
+		flex-direction: column;
+		opacity: 0;
+		visibility: hidden;
+	}
+	.navbar .nav.active{ opacity: 1; visibility: visible; }
+	.navbar .nav .nav-item{ float: none; }
+	.navbar .nav .nav-item .nav-link{
+		width: 100%;
+		padding: 20px 16px;
+		text-align: center;
+		font-size: 18px;
+	}
+}
+
+.menu-toggle {
+	width: 48px;
+	height: 48px;
+	float: right;
+	margin-top: 26px;
+	padding: 12px 8px;
+	display: none;
+	z-index: 600;
+}
+.navbar.active .menu-toggle { margin-top: 13px; }
+
+.menu-toggle span{
+	width: 32px;
+	height: 2px;
+	display: block;
+	background-color: #d4af37;
+	position: absolute;
+	left: 50%;
+	transform: translate(-50%,0);
+	transition: all 0.3s;
+}
+.menu-toggle span:nth-child(1){ top: 12px; }
+.menu-toggle.active span:nth-child(1){ top: 50%; transform: translate(-50%,-50%) rotate(45deg); }
+.menu-toggle span:nth-child(2){ top: 22px; }
+.menu-toggle.active span:nth-child(2){ opacity: 0; }
+.menu-toggle span:nth-child(3){ top: 32px; }
+.menu-toggle.active span:nth-child(3){ top: 50%; transform: translate(-50%,-50%) rotate(-45deg); }
+
+.close-btn{
+	width: 48px;
+	height: 48px;
+	position: absolute;
+	right: 16px;
+	top: 8px;
+	display: none;
+}
+@media (max-width: 768px){
+	.close-btn{ display: block; }
+	.menu-toggle { display: block; }
+}
+.close-btn span{
+	width: 40px;
+	height: 2px;
+	background-color: #d4af37;
+	display: block;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+}
+.close-btn span:nth-child(1){ transform: translate(-50%,-50%) rotate(45deg); }
+.close-btn span:nth-child(2){ transform: translate(-50%,-50%) rotate(-45deg); }
+
+
+/*------------------------------------*\
+    Hero Sections 戰術大區塊
+\*------------------------------------*/
+.hero{
+	padding-top: 140px;
+	padding-bottom: 140px;
+}
+@media (max-width: 768px){
+	.hero{ padding-top: 80px; padding-bottom: 80px; }
+}
+
+/* 🌟 重製：消滅原本的白色區塊，改造成超炫的反擊部隊「深邃灰藍」科技HUD風格 */
+.hero.hero-bg-white{
+	background-color: #12151d; /* 完美融合妮姬深色調 */
+	background-image: 
+		linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+	background-size: 30px 30px;
+	color: #e2e8f0;
+	border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+.hero.hero-bg-white .section-intro .title,
+.hero.hero-bg-white .about-preview .title,{
+	margin-top: 30px
+}
+.hero.hero-bg-white .service-item .title {
+	color: #ffffff;
+}
+.hero.hero-bg-white .section-intro .para,
+.hero.hero-bg-white .about-preview .para,
+.hero.hero-bg-white .service-item .para {
+	color: #94a3b8;
+}
+
+/* 「末日荒廢地面與夜間偵查」暗黑風格 */
+.hero.hero-bg-grey{
+	background-color: #0b0c10;
+	background-image: 
+		linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), 
+		linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+	background-size: 50px 50px;
+	color: #e2e8f0;
+	border-top: 1px solid rgba(212, 175, 55, 0.15);
+	border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+.hero.hero-bg-grey .section-intro .title,
+.hero.hero-bg-grey .about-preview .title,
+.hero.hero-bg-grey .service-item .title,
+.hero.hero-bg-grey .list-item .title {
+	color: #ffffff;
+}
+.hero.hero-bg-grey .section-intro .para,
+.hero.hero-bg-grey .about-preview .para,
+.hero.hero-bg-grey .service-item .para {
+	color: #94a3b8;
+}
+
+
+/*------------------------------------*\
+    Jumbotron 影片巨幕區
+\*------------------------------------*/
+.jumbotron{
+	border-bottom: 2px solid #d4af37;
+	padding-top: 220px;
+	padding-bottom: 160px;
+	background-position: center;
+	background-size: cover;
+}
+.jumbotron .mask-dark{
+	background: radial-gradient(circle, rgba(11, 12, 16, 0.1) 0%, rgba(11, 12, 16, 0.55) 100%);
+	background-color: transparent !important; /* 解鎖底層動態影片庫 */
+}
+.jumbotron .logo-image{
+	width: 340px;
+	height: 200px;
+	background-image: url('../images/common/ec0654ecb4284e98366b7596a15c5e1b.png');
+	background-position: center;
+	background-size: contain;
+	background-repeat: no-repeat;
+	margin: 0 auto 40px auto;
+	filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
+}
+@media (max-width: 768px){
+	.jumbotron{ padding-top: 160px; padding-bottom: 100px; }
+	.jumbotron .logo-image{ width: 240px; height: 140px; }
+}
+
+.mask-dark{
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	left: 0;
+	top: 0;
+	background-color: rgba(11, 12, 16, 0.8);
+}
+
+
+/* About Preview */
+@media (max-width: 768px){
+	.about-preview{ margin-bottom: 48px; }
+}
+.about-preview .title{
+	font-size: 36px;
+	margin-bottom: 24px;
+	margin-top: 40px;
+	font-weight: 700;
+}
+@media (max-width: 992px){
+	.about-preview .title{ margin-top: 0; }
+}
+.about-preview .para{
+	font-size: 16px;
+	line-height: 32px;
+	margin-bottom: 32px;
+}
+
+
+/* Section Intro 標題系統 */
+.section-intro{
+	text-align: center;
+	margin-bottom: 60px;
+}
+.section-intro .title{
+	font-size: 44px;
+	font-weight: 800;
+	margin-bottom: 16px;
+	letter-spacing: 4px;
+	text-transform: uppercase;
+	text-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+.section-intro .title::after {
+	content: '';
+	display: block;
+	width: 80px;
+	height: 3px;
+	background: linear-gradient(90deg, transparent, #d4af37, transparent);
+	margin: 16px auto 0 auto;
+	box-shadow: 0 0 10px #d4af37;
+}
+.section-intro .para{
+	font-size: 15px;
+	line-height: 28px;
+}
+@media (max-width: 768px){
+	.section-intro .title{ font-size: 32px; }
+}
+
+
+/*------------------------------------*\
+    Cards 戰術陣營檔案卡片 (更炫優化)
+\*------------------------------------*/
+.service-item {
+	background: rgba(20, 24, 33, 0.6);
+	border: 1px solid rgba(212, 175, 55, 0.2);
+	padding: 20px;
+	/* 戰術切角科技外框 */
+	clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+	transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 卡片懸浮：高頻綠能/金光粒子動態濾鏡與上浮 */
+.service-item:hover {
+	transform: translateY(-8px);
+	border-color: #d4af37;
+	background: rgba(25px, 30px, 43px, 0.85);
+	box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(212, 175, 55, 0.15);
+	/* 滑鼠移入時套用炫酷的掃描線背景 */
+	background-image: linear-gradient(rgba(212, 175, 55, 0.05) 50%, transparent 50%);
+	background-size: 100% 4px;
+}
+
+/* 確保改造後的深色區內卡片同樣保持酷炫 */
+.hero.hero-bg-white .service-item {
+	background: rgba(14, 18, 27, 0.8);
+	border: 1px solid rgba(212, 175, 55, 0.2);
+}
+.hero.hero-bg-white .service-item:hover {
+	border-color: #d4af37;
+	box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+}
+
+.service-item .preview{ padding-top: 20px; }
+.service-item .title{
+	font-size: 22px;
+	font-weight: bold;
+	margin-bottom: 8px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	letter-spacing: 1px;
+}
+.service-item .subtitle{
+	font-size: 13px;
+	color: #d4af37;
+	margin-bottom: 16px;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	font-weight: bold;
+}
+.service-item .para{
+	font-size: 14px;
+	line-height: 24px;
+	margin-bottom: 24px;
+	height: 72px;
+	overflow: hidden;
+}
+
+
+/* Reservation 戰術下載區 */
+.reservation{
+	background-image: url('../images/00.jpg');
+	background-position: center;
+	background-size: cover;
+	background-attachment: fixed;
+	border-top: 2px solid #d4af37;
+	border-bottom: 2px solid #d4af37;
+}
+.reservation .mask-dark { background-color: rgba(7, 8, 10, 0.88); }
+.reservation .section-intro .title,
+.reservation .section-intro .para{ color: #fefefe; }
+
+
+/* Menu List (妮姬檔案輪播區) */
+.menu-list{ margin-bottom: 64px; }
+.menu-list:last-child{ margin-bottom: 0; }
+.menu-list .title-bar{ margin-bottom: 32px; }
+.menu-list .title-bar:after{ content: ''; display: block; clear: both; }
+
+.menu-list .title-bar .title{
+	font-size: 26px;
+	font-weight: bold;
+	line-height: 40px;
+	color: #d4af37;
+	float: left;
+	padding-left: 20px;
+	text-transform: uppercase;
+	letter-spacing: 2px;
+}
+.menu-list .title-bar .title:before{
+	content: '';
+	display: inline-block;
+	width: 6px;
+	height: 24px;
+	background-color: #d4af37;
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translate(0,-50%);
+	box-shadow: 0 0 12px #d4af37;
+}
+.menu-list .title-bar .btn{ float: right; }
+
+/* 輪播項目裝飾 */
+.menu-list .list-item {
+	display: block;
+	background: rgba(20, 24, 33, 0.5);
+	padding: 14px;
+	border: 1px solid rgba(212, 175, 55, 0.15);
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+	transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.menu-list .list-item:hover {
+	transform: translateY(-5px);
+	border-color: #d4af37;
+	background: rgba(25px, 31px, 43px, 0.8);
+	box-shadow: 0 8px 25px rgba(0,0,0,0.5), inset 0 0 10px rgba(212, 175, 55, 0.1);
+}
+.menu-list .list-item .image-container{ margin-bottom: 16px; }
+.menu-list .list-item .image-container:before{ padding-top: 100%; }
+.menu-list .list-item .title{
+	font-size: 18px;
+	font-weight: bold;
+	color: #ffffff;
+	line-height: 24px;
+	margin-bottom: 6px;
+	transition: color 0.3s;
+}
+.menu-list .list-item:hover .title { color: #d4af37; text-shadow: 0 0 8px rgba(212, 175, 55, 0.4); }
+.menu-list .list-item .subtitle{ font-size: 13px; color: #94a3b8; }
+
+@media (max-width: 768px){
+	.menu-list .list-item{ margin-bottom: 0; }
+}
+
+
+/* Owl Carousel 輪播按鈕與方舟鑽石指示器 */
+.owl-theme .owl-dots{ display: flex; justify-content: center; margin-top: 32px; }
+@media (max-width: 768px){ .owl-theme .owl-dots{ margin-bottom: 24px; } }
+
+.owl-theme button.owl-dot{
+	display: inline-block;
+	vertical-align: top;
+	width: 8px;
+	height: 8px;
+	border-radius: 0px; 
+	transform: rotate(45deg); 
+	background-color: rgba(255, 255, 255, 0.2) !important;
+	outline: none;
+	margin: 0 8px;
+	transition: all 0.3s;
+}
+.owl-theme button.owl-dot.active{
+	background-color: #d4af37 !important;
+	transform: rotate(45deg) scale(1.4);
+	box-shadow: 0 0 10px #d4af37;
+}
+
+.owl-theme .owl-nav{ position: absolute; top: calc((100% - 106px) / 2); width: 100%; }
+.owl-theme .owl-nav button.owl-prev,
+.owl-theme .owl-nav button.owl-next{
+	width: 44px;
+	height: 44px;
+	border-radius: 0px; 
+	background-color: rgba(7, 8, 10, 0.85) !important;
+	border: 1px solid rgba(212, 175, 55, 0.5) !important;
+	outline: none;
+	color: #d4af37 !important;
+	font-size: 18px !important;
+	position: absolute;
+	transform: translate(0,-50%);
+	top: 0;
+	opacity: 0;
+	transition: all 0.3s;
+}
+.owl-theme:hover .owl-nav button.owl-prev,
+.owl-theme:hover .owl-nav button.owl-next{ opacity: 1; }
+.owl-theme .owl-nav button.owl-prev:hover,
+.owl-theme .owl-nav button.owl-next:hover {
+	background-color: #d4af37 !important;
+	color: #000000 !important;
+	border-color: #ffffff !important;
+	box-shadow: 0 0 15px #d4af37;
+}
+@media (max-width: 768px){
+	.owl-theme .owl-nav button.owl-prev,
+	.owl-theme .owl-nav button.owl-next{ opacity: 1; }
+}
+.owl-theme .owl-nav button.owl-prev{ left: -24px; }
+.owl-theme .owl-nav button.owl-next{ right: -24px; }
+
+
+/* Contact 指揮室通聯 */
+.contact-info{ padding-top: 20px; }
+.contact-info .info-item{ margin-bottom: 32px; }
+.contact-info .info-item .title{ color: #d4af37; margin-bottom: 12px; font-weight: bold; letter-spacing: 1px; }
+.contact-info .info-item .title span{ display: inline-block; border-bottom: 2px solid #d4af37; line-height: 36px; }
+.contact-info .info-item .info{ line-height: 32px; font-size: 16px; }
+
+.map-container{ width: 100%; padding-top: 75%; border: 1px solid rgba(212, 175, 55, 0.3); }
+.map-container iframe{
+	position: absolute;
+	top: 0;
+	left: 0;
+	filter: grayscale(0.8) invert(0.92) hue-rotate(190deg) brightness(0.9); /* 高級全息投影戰術雷達感 */
+}
+
+
+/* Footer 戰略情報訂閱 */
+.footer{
+	background-image: url('../images/00.jpg');
+	background-position: center;
+	background-size: cover;
+	background-attachment: fixed;
+	border-top: 2px solid #d4af37;
+}
+.footer .mask-dark { background-color: rgba(7, 8, 10, 0.92); }
+.footer .brand{
+	width: 240px;
+	height: 120px;
+	display: block;
+	margin: 0 auto 30px auto;
+	background-image: url('../images/common/logo-w.png');
+	background-position: center;
+	background-size: contain;
+}
+@media (max-width: 768px){ .footer .brand{ width: 200px; height: 100px; } }
+
+.footer .nav{ display: flex; justify-content: center; margin-bottom: 20px; }
+.footer .nav .nav-link{ display: block; color: #94a3b8; padding: 16px 24px; line-height: 24px; }
+@media (max-width: 768px){ .footer .nav .nav-link{ padding: 12px 8px; } }
+.footer .nav .nav-link:hover{ color: #d4af37; text-shadow: 0 0 10px #d4af37; }
+
+.footer .copyright{
+	background-color: #050608;
+	color: #475569;
+	text-align: center;
+	line-height: 24px;
+	padding: 24px 0;
+	font-size: 13px;
+	border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.footer .section-intro .title, .footer .section-intro .para{ color: #fff; }
+
+
+/* 表單戰術邊框優化 */
+.form{ max-width: 400px; margin: 0 auto; }
+.form__item{ display: flex; margin-bottom: 24px; align-items: center; }
+.form__label{ color: #94a3b8; margin-right: 16px; font-weight: bold; min-width: 90px; letter-spacing: 1px; }
+.form__input{
+	display: inline-block;
+	flex: 1;
+	border: 1px solid rgba(212, 175, 55, 0.25);
+	line-height: 40px;
+	background-color: rgba(7, 8, 10, 0.6);
+	color: #fff;
+	border-radius: 0px; 
+	padding: 0 14px;
+	outline: none;
+	transition: all 0.3s;
+}
+.form__input:focus{
+	border: 1px solid #d4af37;
+	background-color: rgba(212, 175, 55, 0.08);
+	box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+.form__submit{ flex: 1; margin-top: 8px; }
+
+/* Hidden utilities */
+.desktop-hidden{ display: none; }
+@media (max-width: 768px){
+	.desktop-hidden{ display: block; }
+	.mobile-hidden{ display: none; }
+}
+
+/* Parallax 漂浮裝飾物 */
+.rellax{ position: absolute; pointer-events: none; }
+@media (max-width: 1024px){ .rellax{ display: none; } }
+.parallax-1{ width: 30%; right: 0; top: -20%; }
+.parallax-2{ width: 20%; left: 0; top: -20%; }
+.parallax-3{ width: 25%; right: 0; top: -25%; }
+.parallax-4{ width: 30%; left: 0; top: 0%; }
+.parallax-5{ width: 22%; right: 0; top: -15%; }
+.parallax-6{ width: 30%; left: -10%; top: -15%; }
+.parallax-7{ width: 25%; right: 0%; bottom: 0%; }
+
+
+/* Evaluation Page (戰術評價頁) */
+.page-title{
+	padding-top: 180px;
+	padding-bottom: 90px;
+	border-bottom: 2px solid #d4af37;
+	background-image: url('../images/art_download (6).jpeg');
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+.page-title .section-intro{ margin-bottom: 0; }
+.page-title .section-intro .title,
+.page-title .section-intro .para{ color: #fff; }
+
+/* 朝聖者呼吸燈特效優化 */
+.eval-card{
+	padding: 20px;
+	background-color: #12141c;
+	border: 1px solid rgba(212, 175, 55, 0.2);
+	box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+	margin-bottom: 32px;
+	animation: pilgrim-pulse 5s infinite ease-in-out; 
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+	transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s;
+}
+.eval-card:hover {
+	transform: translateY(-5px);
+	border-color: #d4af37;
+}
+.eval-card .image{
+	display: block;
+	width: 100%;
+	margin-bottom: 20px;
+	border: 1px solid rgba(255,255,255,0.05);
+}
+.eval-card .para{ line-height: 30px; font-size: 15px; color: #cbd5e1; }
+
+.masonry-row{ margin-left: -16px; margin-right: -16px; }
+.masonry-col{ padding-left: 16px; padding-right: 16px; width: 33.333333%; }
+@media (max-width: 768px){ .masonry-col{ width: 50%; } }
+@media (max-width: 576px){ .masonry-col{ width: 100%; } }
